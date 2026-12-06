@@ -144,11 +144,11 @@ class CliTests(unittest.TestCase):
         self.assertIn("[dry-run] Would export single Apple Note", joined)
         self.assertIn("Dry run complete: 3 books, 4 highlights.", joined)
 
-    def test_legacy_launcher_runs_help(self) -> None:
+    def test_module_entrypoint_runs_version(self) -> None:
         repo_root = Path(__file__).resolve().parent.parent
-        launcher = repo_root / "AppleBooksHighlightsToNotes" / "apple_books_highlights_to_note.py"
         result = subprocess.run(
-            [sys.executable, str(launcher), "--version"],
+            [sys.executable, "-m", "apple_books_highlights", "--version"],
+            cwd=repo_root,
             capture_output=True,
             text=True,
             check=False,

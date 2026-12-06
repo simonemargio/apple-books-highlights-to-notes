@@ -32,9 +32,6 @@ apple-books-to-notes --help
 
 # Option B: run as a Python module
 python3 -m apple_books_highlights --help
-
-# Option C: legacy script path
-python3 AppleBooksHighlightsToNotes/apple_books_highlights_to_note.py
 ```
 
 ## Usage Examples
